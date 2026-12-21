@@ -50,10 +50,20 @@ pnpm icons        # 重新生成扩展图标
 
 ## 在浏览器中加载
 
-1. `pnpm build`（或 `pnpm dev`）
-2. 打开 `chrome://extensions`，开启「开发者模式」
-3. 点击「加载已解压的扩展程序」，选择 `.output/chrome-mv3`（开发模式选 `.output/chrome-mv3-dev`）目录
-4. 打开任意 Hugging Face 模型页的「Files」标签，悬浮文件即可看到按钮
+### 使用已构建产物
+
+- **解压版**：`dist/chrome-mv3` —— 在 `chrome://extensions` 开启「开发者模式」后，点「加载已解压的扩展程序」选择该目录
+- **打包版**：`dist/hf-helper-0.1.0-chrome.zip` —— 下载后解压再加载，或用于分发
+
+### 自行构建
+
+```bash
+pnpm install
+pnpm build        # 产出 .output/chrome-mv3
+pnpm zip          # 产出 .output/hf-helper-0.1.0-chrome.zip
+```
+
+打开 `chrome://extensions`，开启「开发者模式」，加载对应目录；再打开任意 Hugging Face 模型页的「Files」标签，悬浮文件即可看到按钮。
 
 ## 目录结构
 
